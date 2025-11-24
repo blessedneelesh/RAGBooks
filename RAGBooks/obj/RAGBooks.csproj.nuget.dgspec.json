@@ -50,6 +50,30 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.Extensions.VectorData.Abstractions": {
+              "target": "Package",
+              "version": "[9.7.0, )"
+            },
+            "Microsoft.SemanticKernel": {
+              "target": "Package",
+              "version": "[1.63.0, )"
+            },
+            "Microsoft.SemanticKernel.Connectors.Qdrant": {
+              "target": "Package",
+              "version": "[1.63.0-preview, )"
+            },
+            "Microsoft.SemanticKernel.PromptTemplates.Handlebars": {
+              "target": "Package",
+              "version": "[1.63.0, )"
+            },
+            "Microsoft.SemanticKernel.Yaml": {
+              "target": "Package",
+              "version": "[1.63.0, )"
+            },
+            "Qdrant.Client": {
+              "target": "Package",
+              "version": "[1.16.1, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.6.2, )"
