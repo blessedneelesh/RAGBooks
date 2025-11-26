@@ -6,7 +6,6 @@ namespace Chapter7.ChatWithRetrieval.Services;
 
 public class CitationCapturingFilter : IFunctionInvocationFilter
 {
-    //public List<TextSearchResult> Captures { get; } = new();
     public List<string> Captures { get; } = new();
 
     public async Task OnFunctionInvocationAsync(
@@ -15,7 +14,8 @@ public class CitationCapturingFilter : IFunctionInvocationFilter
     {
         await next(context);
 
-        if (context.Function.PluginName == "SearchPlugin")
+        if (context.Function.PluginName == "SearchPlugin" &&
+            context.Function.Name == "GetTextSearchResults")
         {
             var results = context.Result.GetValue<List<string>>()!;
             Captures.AddRange(results);

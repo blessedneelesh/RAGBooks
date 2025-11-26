@@ -2,7 +2,7 @@
   {
     "ContainingType": "RAGBooks.Controllers.QuestionAnswerController",
     "Method": "Chat",
-    "RelativePath": "api/chat",
+    "RelativePath": "api/chat/stream",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -11,9 +11,20 @@
         "Name": "form",
         "Type": "Chapter7.ChatWithRetrieval.Models.ChatInputForm",
         "IsRequired": true
+      },
+      {
+        "Name": "session-id",
+        "Type": "System.String",
+        "IsRequired": false
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "RAGBooks.Controllers.QuestionAnswerController",

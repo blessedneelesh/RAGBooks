@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RAGBooks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4c55284e28aa85250a7251d0722b1203386545a6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+863a21d1c7ff0015818043c69aaa38340c0a8e33")]
 [assembly: System.Reflection.AssemblyProductAttribute("RAGBooks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RAGBooks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

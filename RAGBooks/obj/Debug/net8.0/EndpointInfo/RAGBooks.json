@@ -5,10 +5,19 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/chat": {
+    "/api/chat/stream": {
       "post": {
         "tags": [
           "QuestionAnswer"
+        ],
+        "parameters": [
+          {
+            "name": "session-id",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "content": {

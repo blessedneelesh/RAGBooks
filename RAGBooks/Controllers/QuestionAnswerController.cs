@@ -18,11 +18,26 @@ namespace RAGBooks.Controllers
             _qdrant = qdrant;
         }
 
-        [HttpPost("chat")]
-        public async Task<IActionResult> Chat([FromBody] ChatInputForm form)
+        [HttpPost("chat/stream")]
+        public async Task Chat([FromBody] ChatInputForm form, [FromHeader(Name ="session-id")] string sessionId)
         {
-            var response = await _bot.GenerateResponse(form.Prompt);
-            return Ok(response);
+            //var response = await _bot.GenerateResponse(form.Prompt, sessionId);
+            //return Ok(response);
+            if (form == null || string.IsNullOrWhiteSpace(form.Prompt))
+            {
+                Response.StatusCode = 400;
+                await Response.WriteAsync("Prompt cannot be empty.");
+                return;
+            }
+            Response.ContentType = "text/plain"; // Or "text/event-stream" for SSE
+            await foreach (var token in _bot.GenerateResponse(form.Prompt, sessionId))
+            {
+                if (string.IsNullOrEmpty(token))
+                    continue; // skip null tokens
+                var buffer = System.Text.Encoding.UTF8.GetBytes(token);
+                await Response.Body.WriteAsync(buffer, 0, buffer.Length);
+                await Response.Body.FlushAsync();
+            }
         }
 
         [HttpGet("chunk/{id}")]

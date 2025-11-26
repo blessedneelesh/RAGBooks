@@ -5,6 +5,16 @@ using Qdrant.Client;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", builder =>
+            builder.AllowAnyOrigin().
+            WithExposedHeaders("X-Pagination").
+            AllowAnyMethod().
+            AllowAnyHeader());
+});
+
+
 var kernelBuilder = builder.Services.AddKernel()
     .AddAzureOpenAIChatCompletion(
         deploymentName: builder.Configuration["LanguageModel:CompletionModel"]!,
@@ -53,6 +63,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("CorsPolicy");
 
 app.UseAuthorization();
 
