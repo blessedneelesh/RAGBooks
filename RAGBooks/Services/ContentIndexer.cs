@@ -37,7 +37,7 @@ public class ContentIndexer(
                 lines, maxTokensPerParagraph: 1000);
 #pragma warning restore SKEXP0050 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
 
-            logger.LogInformation("Found {Count} chunks", chunks.Count);
+            logger.LogDebug("Found {Count} chunks", chunks.Count);
 
             foreach (var chunk in chunks)
             {
@@ -65,7 +65,7 @@ public class ContentIndexer(
                     }
 
 
-                    logger.LogInformation(
+                    logger.LogDebug(
                         "Processed {OriginalFileName} with {ChunkCount} chunks",
                         file, chunks.Count);
                 }

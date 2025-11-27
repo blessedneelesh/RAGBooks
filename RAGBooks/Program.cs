@@ -2,6 +2,7 @@ using Chapter7.ChatWithRetrieval.Models;
 using Chapter7.ChatWithRetrieval.Services;
 using Microsoft.SemanticKernel;
 using Qdrant.Client;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,11 @@ var kernelBuilder = builder.Services.AddKernel()
         apiKey: builder.Configuration["LanguageModel:ApiKey"]!
     );
 
+// Add Serilog configuration
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.File("Logs/qa-bot-log.txt", rollingInterval: RollingInterval.Day)
+    .CreateLogger();
+
 // Add services to the container.
 builder.Services.AddQdrantVectorStore("localhost", 6334, false);
 
@@ -47,6 +53,7 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Host.UseSerilog();
 
 var app = builder.Build();
 

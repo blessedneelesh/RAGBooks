@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <UserSecretsId>7f5c7a4e-2f60-4541-85d9-3b12ae494a2e</UserSecretsId>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\.editorconfig" Link=".editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NLog" Version="6.0.6" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+	  <PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" Version="9.7.0" />
+	  <PackageReference Include="Microsoft.SemanticKernel" Version="1.63.0" />
+	  <PackageReference Include="Microsoft.SemanticKernel.Connectors.Qdrant" Version="1.63.0-preview" />
+	  <PackageReference Include="Microsoft.SemanticKernel.PromptTemplates.Handlebars" Version="1.63.0" />
+	  <PackageReference Include="Microsoft.SemanticKernel.Yaml" Version="1.63.0" />
+	  <PackageReference Include="Qdrant.Client" Version="1.16.1" />
+  </ItemGroup>
+
+</Project>
