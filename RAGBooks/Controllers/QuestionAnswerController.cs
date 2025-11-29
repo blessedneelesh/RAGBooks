@@ -38,7 +38,18 @@ namespace RAGBooks.Controllers
                 await Response.Body.WriteAsync(buffer, 0, buffer.Length);
                 await Response.Body.FlushAsync();
             }
+
+            // Optionally, stream top questions after chat
+            await foreach (var question in _bot.GetTopQuestions(sessionId))
+            {
+                if (string.IsNullOrEmpty(question))
+                    continue;
+                var buffer = System.Text.Encoding.UTF8.GetBytes(question);
+                await Response.Body.WriteAsync(buffer, 0, buffer.Length);
+                await Response.Body.FlushAsync();
+            }
         }
+
 
         [HttpGet("chunk/{id}")]
         public async Task<IActionResult> GetChunk(ulong id)
