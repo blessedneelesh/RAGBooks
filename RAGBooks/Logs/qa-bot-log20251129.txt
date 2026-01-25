@@ -1,0 +1,8 @@
+2025-11-29 06:58:13.287 -05:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:7121/api/chat/stream - null null
+2025-11-29 06:58:13.295 -05:00 [INF] CORS policy execution successful.
+2025-11-29 06:58:13.295 -05:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:7121/api/chat/stream - 204 null null 8.4585ms
+2025-11-29 06:58:13.298 -05:00 [INF] Request starting HTTP/2 POST https://localhost:7121/api/chat/stream - application/json 74
+2025-11-29 06:58:13.299 -05:00 [INF] CORS policy execution successful.
+2025-11-29 06:58:13.300 -05:00 [INF] Executing endpoint 'RAGBooks.Controllers.QuestionAnswerController.Chat (RAGBooks)'
+2025-11-29 06:58:13.301 -05:00 [INF] Route matched with {action = "Chat", controller = "QuestionAnswer"}. Executing controller action with signature System.Threading.Tasks.Task Chat(Chapter7.ChatWithRetrieval.Models.ChatInputForm, System.String) on controller RAGBooks.Controllers.QuestionAnswerController (RAGBooks).
+2025-11-29 06:58:13.303 -05:00 [INF] SessionId: 55957b14-c2b5-4437-a51e-8f14f8694972, Question: How does the bimodal philosophy enhance overall productivity?
